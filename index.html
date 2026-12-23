@@ -315,6 +315,14 @@
       } else {
         launchScreen.hidden = false;
         launchScreen.addEventListener('click', () => {
+          // Fullscreen must be requested directly from the user's click.
+          const fullscreenTarget = appElement;
+          if (fullscreenTarget.requestFullscreen) {
+            fullscreenTarget.requestFullscreen().catch((error) => {
+              console.warn('Fullscreen could not be enabled:', error);
+            });
+          }
+
           launchScreen.hidden = true;
           scaffolding.start();
         });
